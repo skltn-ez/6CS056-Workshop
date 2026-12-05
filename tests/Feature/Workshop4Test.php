@@ -24,7 +24,8 @@ class Workshop4Test extends TestCase
             'role' => 'admin',
         ]);
 
-        $response->assertRedirect(route('courses.index'));
+        $response->assertRedirect(route('courses.index'))
+            ->assertSessionHas('success', 'Welcome, Alice! Your account has been created.');
 
         $user = User::where('email', 'alice@example.com')->firstOrFail();
         $this->assertSame('user', $user->role);
@@ -74,13 +75,15 @@ class Workshop4Test extends TestCase
             'remember' => '1',
         ]);
 
-        $login->assertRedirect(route('courses.index'));
+        $login->assertRedirect(route('courses.index'))
+            ->assertSessionHas('success', "Welcome back, {$user->name}! You are logged in as user.");
         $this->assertAuthenticatedAs($user);
         $this->assertNotSame($oldSessionId, session()->getId());
         $this->assertNotNull($user->fresh()->remember_token);
 
         $logout = $this->post('/logout');
-        $logout->assertRedirect(route('login'));
+        $logout->assertRedirect(route('login'))
+            ->assertSessionHas('success', "{$user->name} has been logged out.");
         $this->assertGuest();
 
         $this->get('/courses')->assertRedirect(route('login'));

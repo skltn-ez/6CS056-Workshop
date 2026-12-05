@@ -27,7 +27,8 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->route('courses.index');
+        return redirect()->route('courses.index')
+            ->with('success', "Welcome, {$user->name}! Your account has been created.");
     }
 
     public function showLogin()
@@ -44,8 +45,10 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
+            $user = $request->user();
 
-            return redirect()->intended(route('courses.index'));
+            return redirect()->intended(route('courses.index'))
+                ->with('success', "Welcome back, {$user->name}! You are logged in as {$user->role}.");
         }
 
         return back()->withErrors([
@@ -55,11 +58,14 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
+        $name = $request->user()->name;
+
         Auth::logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect()->route('login')
+            ->with('success', "{$name} has been logged out.");
     }
 }
