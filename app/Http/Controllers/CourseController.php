@@ -11,10 +11,28 @@ class CourseController extends Controller
     public function index(Request $request)
     {
         $courses = $request->user()->isAdmin()
-            ? Course::latest()->paginate(10)
-            : $request->user()->courses()->latest()->paginate(10);
+            ? Course::latest()->get()
+            : $request->user()->courses()->latest()->get();
 
         return view('courses.index', compact('courses'));
+    }
+
+    public function search(Request $request)
+    {
+        $search = trim((string) $request->query('search', ''));
+
+        // Admins can search every course, other users only their own.
+        $query = $request->user()->isAdmin()
+            ? Course::query()
+            : $request->user()->courses();
+
+        if ($search !== '') {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        $courses = $query->latest()->get();
+
+        return response()->json($courses);
     }
 
     public function create()
