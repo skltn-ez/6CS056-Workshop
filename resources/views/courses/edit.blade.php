@@ -1,8 +1,11 @@
-@extends('layouts.app')
-@section('content')
-<h1>Edit Course</h1>
-<form method="POST" action="{{ route('courses.update', $course) }}">
-@method('PUT')
-@include('courses._form')
-</form>
-@endsection
+<x-layouts.app title="Edit Course">
+    <div class="w-full md:mx-auto md:max-w-2xl">
+        <h1 class="mb-6 text-2xl font-bold text-gray-900 md:text-3xl">Edit Course</h1>
+
+        <form method="POST" action="{{ route('courses.update', $course) }}"
+              class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
+            @method('PUT')
+            <x-courses.form :course="$course" />
+        </form>
+    </div>
+</x-layouts.app>

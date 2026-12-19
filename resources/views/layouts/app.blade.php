@@ -23,6 +23,7 @@
         .error { color: #dc2626; }
         form.inline { display: inline; }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
 <header>
