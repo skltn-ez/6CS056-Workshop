@@ -1,4 +1,4 @@
 @import "tailwindcss";
-@source "../views/**/*.blade.php";
 
-button:disabled { opacity: 0.5; cursor: not-allowed; }
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
