@@ -121,9 +121,9 @@
                         <td>${escapeHtml(student.email)}</td>
                         <td>${escapeHtml(student.phone)}</td>
                         <td>
-                            <a href="/students/${student.id}">View</a> |
-                            <a href="/students/${student.id}/edit">Edit</a> |
-                            <form action="/students/${student.id}" method="POST" class="inline" onsubmit="return confirm('Delete this student?')">
+                            <a href="{{ url('/students') }}/${student.id}">View</a> |
+                            <a href="{{ url('/students') }}/${student.id}/edit">Edit</a> |
+                            <form action="{{ url('/students') }}/${student.id}" method="POST" class="inline" onsubmit="return confirm('Delete this student?')">
                                 <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
                                 <input type="hidden" name="_method" value="DELETE">
                                 <button type="submit" class="btn danger">Delete</button>

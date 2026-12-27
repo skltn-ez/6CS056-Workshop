@@ -147,9 +147,9 @@
                     <td>${escapeHtml(course.difficulty)}</td>
                     <td>${course.is_active ? 'Active' : 'Inactive'}</td>
                     <td>
-                        <a href="/courses/${course.id}">View</a> |
-                        <a href="/courses/${course.id}/edit">Edit</a> |
-                        <form action="/courses/${course.id}" method="POST" class="inline" onsubmit="return confirm('Delete this course?')">
+                        <a href="{{ url('/courses') }}/${course.id}">View</a> |
+                        <a href="{{ url('/courses') }}/${course.id}/edit">Edit</a> |
+                        <form action="{{ url('/courses') }}/${course.id}" method="POST" class="inline" onsubmit="return confirm('Delete this course?')">
                             <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
                             <input type="hidden" name="_method" value="DELETE">
                             <button type="submit" class="btn danger">Delete</button>
