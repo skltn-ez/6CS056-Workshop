@@ -160,9 +160,9 @@
                     <td class="px-4 py-3">${course.is_active ? 'Active' : 'Inactive'}</td>
                     <td class="px-4 py-3">
                         <div class="flex items-center gap-2 whitespace-nowrap">
-                            <a class="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-100" href="/courses/${course.id}">View</a>
-                            <a class="rounded-md bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700" href="/courses/${course.id}/edit">Edit</a>
-                            <form action="/courses/${course.id}" method="POST" class="inline" onsubmit="return confirm('Delete this course?')">
+                            <a class="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-100" href="{{ url('/courses') }}/${course.id}">View</a>
+                            <a class="rounded-md bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700" href="{{ url('/courses') }}/${course.id}/edit">Edit</a>
+                            <form action="{{ url('/courses') }}/${course.id}" method="POST" class="inline" onsubmit="return confirm('Delete this course?')">
                                 <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
                                 <input type="hidden" name="_method" value="DELETE">
                                 <button type="submit" class="cursor-pointer rounded-md bg-red-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-700">Delete</button>
